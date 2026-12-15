@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Northern Lights of Norway</title>
+
+  <!-- Friendly fonts  -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Smooth scrolling when a menu link is clicked */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Quicksand", "Segoe UI", Arial, sans-serif;
+      background-color: #fdf6ec;
+      color: #2b2b3a;
+    }
+
+    /* ===== Header Section ===== */
+    #header {
+      background: linear-gradient(135deg, #2b1055 0%, #1a6b6f 60%, #5ee6b0 100%);
+      padding: 50px 20px;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    /* Logo */
+    .logo img {
+      display: block;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;              /* crops the wide photo into a square */
+      border: 8px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transform: rotate(-4deg);
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    /* Title */
+    .site-title {
+      font-family: "Courier New", monospace;
+      font-size: 3.2rem;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* Subtitle */
+    .site-subtitle {
+      display: inline-block;
+      margin-top: 14px;
+      max-width: 480px;
+      padding: 10px 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #d9fff0;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+    }
+
+    /* ===== Navigation Menu ===== */
+    #navbar {
+      position: sticky;               /* stays visible while scrolling */
+      top: 0;
+      z-index: 100;
+      padding: 16px 20px;
+      background-color: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-menu {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .nav-menu a {
+      display: block;
+      padding: 10px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2b1055;
+      text-decoration: none;
+      background-color: #ffffff;
+      border: 2px solid #2b1055;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease,
+                  transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Hover effect */
+    .nav-menu a:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2b1055, #1a6b6f);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(43, 16, 85, 0.3);
+    }
+
+    .nav-menu a:focus-visible {
+      outline: 3px solid #5ee6b0;
+      outline-offset: 3px;
+    }
+
+    /* ===== Sections  ===== */
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      min-height: 60vh;
+      scroll-margin-top: 80px;        /* keeps the heading below the sticky menu */
+    }
+
+    .section h2 {
+      font-family: sans-serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #2b1055;
+      margin-bottom: 16px;
+    }
+
+    /* ===== Home Section ===== */
+    #home {
+      min-height: auto;
+      text-align: center;
+    }
+
+    /* Welcome message */
+    #home .welcome-title {
+      max-width: 800px;
+      margin: 0 auto 14px;
+      font-size: 2.4rem;
+      line-height: 1.35;
+    }
+
+    /* Intro text*/
+    #home .intro-text {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.8;
+      color: #5c5c70;
+    }
+
+    /* Featured images*/
+    .featured-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .featured-images img {
+      display: block;
+      width: min(100%, 400px);
+      aspect-ratio: 1 / 1;            /* forces a perfect square */
+      object-fit: cover;              /* crops the photo to fit the square */
+      border: 8px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .featured-images img:nth-child(1) {
+      transform: rotate(-2deg);
+    }
+
+    .featured-images img:nth-child(2) {
+      transform: rotate(2deg);
+    }
+
+    .featured-images img:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    /* ===== D. About Section ===== */
+    #about {
+      min-height: auto;
+    }
+
+    #about h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .about-card {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      padding: 24px 28px;
+      background-color: #ffffff;
+      border-left: 8px solid #5ee6b0;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-card.about-location {
+      border-left-color: #2b1055;
+    }
+
+    .about-card.about-history {
+      border-left-color: #1a6b6f;
+    }
+
+    .about-card.about-why {
+      border-left-color: #5ee6b0;
+    }
+
+    /* Hover effect: card lifts up */
+    .about-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .about-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      color: #2b1055;
+    }
+
+    .about-card p {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.8;
+      color: #3d3d52;
+    }
+
+    /* ===== Gallery Section ===== */
+    #gallery {
+      min-height: auto;
+    }
+
+    #gallery h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+   
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-item {
+      background-color: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Equal image sizes */
+    .gallery-photo {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    /* Captions */
+    .gallery-caption {
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #2b1055;
+      background-color: #ffffff;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Hover effect*/
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(43, 16, 85, 0.3);
+    }
+
+    .gallery-item:hover .gallery-photo img {
+      transform: scale(1.12);
+    }
+
+    .gallery-item:hover .gallery-caption {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2b1055, #1a6b6f);
+    }
+
+    /* ===== F. Contact Section ===== */
+    #contact {
+      min-height: auto;
+    }
+
+    #contact h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Contact details on the left, form on the right */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 28px;
+      background-color: #ffffff;
+      border-top: 8px solid #2b1055;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-card.contact-info {
+      border-top-color: #1a6b6f;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 18px;
+      font-size: 1.3rem;
+      color: #2b1055;
+    }
+
+    /* Contact details */
+    .contact-line {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #3d3d52;
+      word-break: break-word;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1a6b6f;
+    }
+
+    .contact-line a {
+      font-weight: 700;
+      color: #2b1055;
+      text-decoration: underline;
+      text-decoration-color: #5ee6b0;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 3px;
+      transition: color 0.25s ease;
+    }
+
+    .contact-line a:hover {
+      color: #1a6b6f;
+    }
+
+    /* Form fields */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #2b1055;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #2b2b3a;
+      background-color: #fdf6ec;
+      border: 2px solid #cfc6e0;
+      border-radius: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #1a6b6f;
+      box-shadow: 0 0 0 4px rgba(94, 230, 176, 0.4);
+    }
+
+    /* Buttons: Submit and Reset */
+    .form-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 12px 34px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease,
+                  transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-submit {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2b1055, #1a6b6f);
+      border: 2px solid #2b1055;
+    }
+
+    .btn-reset {
+      color: #2b1055;
+      background: #ffffff;
+      border: 2px solid #2b1055;
+    }
+
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(43, 16, 85, 0.3);
+    }
+
+    .btn-reset:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2b1055, #1a6b6f);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #5ee6b0;
+      outline-offset: 3px;
+    }
+
+    
+    @media (max-width: 700px) {
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Footer ===== */
+    #footer {
+      margin-top: 40px;
+      padding: 36px 20px;
+      text-align: center;
+      color: #d9fff0;
+      background: linear-gradient(135deg, #2b1055 0%, #1a6b6f 100%);
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    .footer-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .footer-course {
+      margin-top: 4px;
+      font-size: 1.05rem;
+    }
+
+    .footer-copy {
+      max-width: 500px;
+      margin: 16px auto 0;
+      padding-top: 16px;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    
+    @media (max-width: 700px) {
+      #home .welcome-title {
+        font-size: 1.8rem;
+      }
+
+      .header-content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .logo img {
+        width: 170px;
+        height: 170px;
+      }
+
+      .site-title {
+        font-size: 2.4rem;
+      }
+
+      .nav-menu {
+        gap: 8px;
+      }
+
+      .nav-menu a {
+        padding: 8px 18px;
+        font-size: 0.95rem;
+      }
+    }
+
+   
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav-menu a,
+      .gallery-item,
+      .gallery-photo img,
+      .gallery-caption,
+      .form-group input,
+      .form-group textarea,
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header section-->
+  <div id="header">
+    <div class="header-content">
+
+      <!-- Website Logo -->
+      <div class="logo">
+        <img src="https://telegrafi.com/media-library/2024-02-71128575-aurora-borealis-aurora-jpg.jpg?id=58252015&width=1245&height=700&quality=90&coordinates=0%2C0%2C0%2C1"
+             alt="Aurora Borealis over Norway">
+      </div>
+
+      <div class="header-text">
+        <!-- Website Title -->
+        <div class="site-title">The Northern Lights of Norway</div>
+
+        <!-- Subtitle -->
+        <div class="site-subtitle">My dream vacation and mountain destination is to climb and see the Aurora Borealis</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Navigation menu-->
+  <!-- Each href  -->
+  <div id="navbar">
+    <div class="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- ===== Sections ===== -->
+
+  <!--Home section -->
+  <div id="home" class="section">
+
+    <h2 class="welcome-title">Helloo! Welcome to my infographic website, where I show you my dream vacation which is Norway!! specifically the Aurora Borealis.</h2>
+
+    <!-- Introduction -->
+    <p class="intro-text">
+      The Aurora Borealis is a natural light display that appears in the sky, caused by the sun.
+      Norway is my dream place to visit because, first of all, I like its climate and its vibe,
+      and last and most of all, it is beautiful.
+    </p>
+
+    <!-- Featured images -->
+    <div class="featured-images">
+      <img src="https://hips.hearstapps.com/hmg-prod/images/355b49f6-fb22-4316-bd98-b490146aa709.jpeg?crop=1xw:1xh;0xw,0xh&resize=980:*"
+           alt="Aurora Borealis lighting up the sky in Norway"
+           referrerpolicy="no-referrer">
+      <img src="https://i.pinimg.com/736x/4a/99/f8/4a99f87f009b340a16bf1be129c0b98e.jpg"
+           alt="Northern lights over a Norwegian landscape"
+           referrerpolicy="no-referrer">
+    </div>
+
+  </div>
+
+  <!-- About section -->
+  <div id="about" class="section">
+    <h2>About</h2>
+
+    <!-- Location -->
+    <div class="about-card about-location">
+      <h3>Location</h3>
+      <p>
+        My dream vacation and mountain climb is in Norway. I can't pinpoint exactly where in Norway
+        yet, but somewhere with a mountain and the northern lights above it. I would also love to
+        visit Oslo.
+      </p>
+    </div>
+
+    <!-- History -->
+    <div class="about-card about-history">
+      <h3>History</h3>
+      <p>
+        I expect the history of the Aurora Borealis goes back a very long time, and that it may have
+        inspired myths and legends in ancient times.
+      </p>
+    </div>
+
+    <!-- Why I like it -->
+    <div class="about-card about-why">
+      <h3>Why I Like It</h3>
+      <p>
+        Why not like the place? Some people might find Norway boring because there isn't much to do,
+        but for me it's all about the vibe. Seeing the aurora in the sky just hits something inside
+        of me.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Gallery section -->
+  <div id="gallery" class="section">
+    <h2>Gallery</h2>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://popa.com.br/wp-content/uploads/2020/05/aurora-borealis-in-lofoten-islands-norway.jpg"
+               alt="only blue auorora borealis"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption">only blue auorora borealis</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://services.meteored.com/img/article/northern-lights-alert-where-and-when-to-see-the-aurora-borealis-this-thursday-and-friday-1796345375232_768.jpg"
+               alt="loki vibes sya all green"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption">loki vibes sya all green</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://images.alphacoders.com/753/753037.jpg"
+               alt="proper northern lights"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption">proper northern lights</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://cdn.pixabay.com/photo/2015/11/07/19/18/aurora-borealis-1032517_640.jpg"
+               alt="boring kunti ng kulay"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption">boring kunti ng kulay</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://mir-s3-cdn-cf.behance.net/projects/404/11620827.5481a536c36c2.jpg"
+               alt=" para talaga syang yung nasa episode ng loki or mala Doctor doom vibes"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption">para talaga syang yung nasa episode ng loki or mala Doctor doom vibes</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-photo">
+          <img src="https://i.pinimg.com/originals/07/e0/45/07e045e4f76f9032190ea20429572a3a.jpg"
+               alt="proper northern light pero medyo kunti"
+               loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div class="gallery-caption"> proper northern lights pero medyo kunti</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!--Contact -->
+  <div id="contact" class="section">
+    <h2>Contact</h2>
+
+    <div class="contact-wrap">
+
+      <!-- Contact details -->
+      <div class="contact-card contact-info">
+        <h3>Get in touch</h3>
+
+        <p class="contact-line">
+          <span class="contact-label">Name</span>
+          Pierce Bernabe
+        </p>
+
+        <p class="contact-line">
+          <span class="contact-label">Email</span>
+          <a href="mailto:bernabepierce03@gmail.com">bernabepierce03@gmail.com</a>
+        </p>
+
+        <p class="contact-line">
+          <span class="contact-label">Facebook</span>
+          <a href="https://www.facebook.com/pierce.bernabe.7/" target="_blank" rel="noopener noreferrer">Message me on Facebook</a>
+        </p>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-card">
+        <h3>Send me a message</h3>
+
+        <form action="mailto:bernabepierce03@gmail.com" method="post" enctype="text/plain">
+
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-submit">Submit</button>
+            <button type="reset" class="btn btn-reset">Reset</button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer">
+    <div class="footer-name">Pierce Bernabe</div>
+    <div class="footer-course">1st Year BSCS</div>
+    <div class="footer-copy">&copy; 2026-2027 Pierce Bernabe. All rights reserved.</div>
+  </div>
+
+</body>
+</html>
